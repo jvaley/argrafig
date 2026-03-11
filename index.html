@@ -1,0 +1,377 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Argrafig | Corte y Precisión Gráfica</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        brand: {
+                            blue: '#2B3C67',
+                            dark: '#1E2B4D',
+                            gold: '#F0BE58'
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css?v=2.1">
+</head>
+
+<body class="grid-blueprint">
+
+    <div class="laser-cursor" id="laserCursor"></div>
+
+    <!-- Header Industrial Corporate -->
+    <header
+        class="bg-brand-dark border-b border-brand-gold/20 py-4 px-10 sticky top-0 z-50 flex items-center justify-between">
+        <!-- Logo Left -->
+        <div class="flex-shrink-0">
+            <img src="assets/img/logo_final.png" alt="Argrafig Logo" class="h-12 md:h-16 w-auto object-contain">
+        </div>
+
+        <!-- Nav Center -->
+        <nav class="hidden lg:flex flex-grow justify-center space-x-10 text-xs font-black uppercase tracking-[0.2em]">
+            <a href="#inicio" class="text-white hover:text-brand-gold transition-colors">Inicio</a>
+            <a href="#nosotros" class="text-white hover:text-brand-gold transition-colors">Nosotros</a>
+            <a href="#servicios" class="text-white hover:text-brand-gold transition-colors">Servicios</a>
+            <a href="#contacto" class="text-white hover:text-brand-gold transition-colors">Contacto</a>
+        </nav>
+
+        <!-- Socials & CTA Right -->
+        <div class="flex items-center space-x-6">
+            <div class="hidden sm:flex space-x-4 text-brand-gold text-lg">
+                <a href="https://facebook.com/ArgrafigCalcos" target="_blank"
+                    class="hover:text-white transition-colors"><i class="fab fa-facebook"></i></a>
+                <a href="https://instagram.com/argrafig" target="_blank" class="hover:text-white transition-colors"><i
+                        class="fab fa-instagram"></i></a>
+            </div>
+            <a href="https://wa.me/50253500897?text=Hola,%20quisiera%20cotizar%20un%20servicio%20corporativo."
+                target="_blank" class="btn-cut !py-4 !px-8 text-xs">COTIZAR</a>
+
+            <!-- Burger Button (Mobile) -->
+            <button id="burger-btn" class="lg:hidden text-brand-gold text-2xl">
+                <i class="fas fa-bars"></i>
+            </button>
+        </div>
+    </header>
+
+    <!-- Mobile Menu Overlay -->
+    <div id="menu-overlay" class="menu-overlay"></div>
+    <div id="mobile-menu" class="lg:hidden">
+        <a href="#inicio" class="text-white">Inicio</a>
+        <a href="#nosotros" class="text-white">Nosotros</a>
+        <a href="#servicios" class="text-white">Servicios</a>
+        <a href="#contacto" class="text-white">Contacto</a>
+        <div class="mt-auto flex space-x-6 text-brand-gold text-2xl">
+            <a href="https://facebook.com/ArgrafigCalcos" target="_blank"><i class="fab fa-facebook"></i></a>
+            <a href="https://instagram.com/argrafig" target="_blank"><i class="fab fa-instagram"></i></a>
+        </div>
+    </div>
+
+    <!-- Hero High-Contrast -->
+    <section id="inicio" class="min-h-[70vh] flex items-center justify-center px-6 relative bg-[#1A2644]">
+        <div class="container mx-auto text-center max-w-5xl relative z-10">
+            <h3 class="text-brand-gold font-mono text-sm mb-6 tracking-[0.5em] uppercase opacity-80">
+                Argrafig Precision Manufacturing
+            </h3>
+
+            <h2 class="text-6xl md:text-9xl font-black italic uppercase leading-none mb-10 text-brand-gold">
+                PIEZAS DE <br>
+                ALTA <span class="text-transparent" style="-webkit-text-stroke: 1.5px var(--brand-gold);">GAMA</span>
+            </h2>
+
+            <p class="text-white text-xl md:text-2xl mb-14 max-w-3xl mx-auto font-medium leading-relaxed">
+                Transformamos sus ideas en realidades físicas con tecnología de punta y 24 años de experiencia.
+            </p>
+
+            <div class="flex justify-center space-x-8">
+                <a href="#servicios" class="btn-cut">Nuestros Servicios</a>
+            </div>
+        </div>
+    </section>
+    <div class="brand-accent"></div>
+
+    <!-- Sobre Nosotros -->
+    <section id="nosotros" class="py-24 bg-brand-dark">
+        <div class="container mx-auto px-6">
+            <div class="max-w-4xl mx-auto text-center">
+                <h4 class="text-brand-gold font-mono text-xs mb-4 tracking-widest uppercase italic">24 Años de
+                    Trayectoria</h4>
+                <p class="text-gray-300 text-xl md:text-2xl leading-relaxed italic font-light">
+                    "Dedicados al diseño, desarrollo y producción de elementos impresos. Damos soluciones y servicios
+                    prácticos de imagen gráfica, incorporando durante 24 años tecnología y capacidad humana,
+                    comprometidos a superar las expectativas de nuestros clientes dando vida a sus ideas."
+                </p>
+            </div>
+        </div>
+    </section>
+    <div class="brand-accent"></div>
+
+    <!-- Catálogo de Servicios (Industrial Grid) -->
+    <section id="servicios" class="py-32 bg-[#F8FAFC]">
+        <div class="container mx-auto px-6">
+            <div class="mb-16">
+                <h2 class="text-4xl font-black italic uppercase text-brand-dark mb-2">Nuestro <span
+                        class="text-brand-gold">Catálogo</span></h2>
+                <div class="h-1 w-24 bg-brand-gold"></div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
+
+                <!-- Servicio 1: Rotulación -->
+                <a href="servicio.html?s=rotulacion"
+                    class="bg-white border border-gray-100 group cursor-pointer overflow-hidden shadow-sm hover:shadow-xl transition-all duration-500 block laser-card">
+                    <div class="h-64 overflow-hidden relative laser-target">
+                        <img src="assets/img/rotulacion.png" alt="Rotulación"
+                            class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700">
+                        <div
+                            class="absolute inset-0 bg-brand-dark/40 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
+                            <span
+                                class="border-2 border-brand-gold text-brand-gold px-6 py-2 font-black uppercase text-xs">Ver
+                                detalles</span>
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <h4 class="text-brand-dark font-black uppercase italic text-lg mb-2">Rotulación Industrial</h4>
+                        <p class="text-gray-500 text-xs leading-relaxed">ACM, PVC, Acrílico y señalética de alta
+                            resistencia.</p>
+                    </div>
+                </a>
+
+                <!-- Servicio 2: 3D -->
+                <a href="servicio.html?s=3d"
+                    class="bg-white border border-gray-100 group cursor-pointer overflow-hidden shadow-sm hover:shadow-xl transition-all duration-500 block laser-card"
+                    style="animation-delay: 0.1s">
+                    <div class="h-64 overflow-hidden relative laser-target">
+                        <img src="assets/img/3d.png" alt="Rótulos 3D"
+                            class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700">
+                        <div
+                            class="absolute inset-0 bg-brand-dark/40 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
+                            <span
+                                class="border-2 border-brand-gold text-brand-gold px-6 py-2 font-black uppercase text-xs">Ver
+                                detalles</span>
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <h4 class="text-brand-dark font-black uppercase italic text-lg mb-2">Rótulos 3D & Cajas</h4>
+                        <p class="text-gray-500 text-xs leading-relaxed">Letras block y cajas de luz con iluminación
+                            LED.</p>
+                    </div>
+                </a>
+
+                <!-- Servicio 3: HD Printing -->
+                <a href="servicio.html?s=hd-printing"
+                    class="bg-white border border-gray-100 group cursor-pointer overflow-hidden shadow-sm hover:shadow-xl transition-all duration-500 block laser-card"
+                    style="animation-delay: 0.2s">
+                    <div class="h-64 overflow-hidden relative laser-target">
+                        <img src="assets/img/hd-printing.png" alt="Impresión HD"
+                            class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700">
+                        <div
+                            class="absolute inset-0 bg-brand-dark/40 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
+                            <span
+                                class="border-2 border-brand-gold text-brand-gold px-6 py-2 font-black uppercase text-xs">Ver
+                                detalles</span>
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <h4 class="text-brand-dark font-black uppercase italic text-lg mb-2">Impresión HD</h4>
+                        <p class="text-gray-500 text-xs leading-relaxed">Mantas, vinilos y lonas con resolución
+                            fotográfica.</p>
+                    </div>
+                </a>
+
+                <!-- Servicio 4: Promocionales -->
+                <a href="servicio.html?s=promocionales"
+                    class="bg-white border border-gray-100 group cursor-pointer overflow-hidden shadow-sm hover:shadow-xl transition-all duration-500 block laser-card"
+                    style="animation-delay: 0.3s">
+                    <div class="h-64 overflow-hidden relative laser-target">
+                        <img src="assets/img/promocionales.png" alt="Promocionales"
+                            class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700">
+                        <div
+                            class="absolute inset-0 bg-brand-dark/40 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
+                            <span
+                                class="border-2 border-brand-gold text-brand-gold px-6 py-2 font-black uppercase text-xs">Ver
+                                detalles</span>
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <h4 class="text-brand-dark font-black uppercase italic text-lg mb-2">Artículos Promocionales
+                        </h4>
+                        <p class="text-gray-500 text-xs leading-relaxed">Pachones, tazas, libretas y branding
+                            personalizado.</p>
+                    </div>
+                </a>
+
+                <!-- Servicio 5: Imprenta SAT -->
+                <a href="servicio.html?s=imprenta-sat"
+                    class="bg-white border border-gray-100 group cursor-pointer overflow-hidden shadow-sm hover:shadow-xl transition-all duration-500 block laser-card"
+                    style="animation-delay: 0.4s">
+                    <div class="h-64 overflow-hidden relative laser-target">
+                        <img src="assets/img/imprenta-sat.png" alt="Imprenta SAT"
+                            class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700">
+                        <div
+                            class="absolute inset-0 bg-brand-dark/40 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
+                            <span
+                                class="border-2 border-brand-gold text-brand-gold px-6 py-2 font-black uppercase text-xs">Ver
+                                detalles</span>
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <h4 class="text-brand-dark font-black uppercase italic text-lg mb-2">Imprenta Autorizada SAT
+                        </h4>
+                        <p class="text-gray-500 text-xs leading-relaxed">Facturas, notas de crédito, recibos y
+                            formularios legales.</p>
+                    </div>
+                </a>
+
+                <!-- Servicio 6: Mobiliario -->
+                <a href="servicio.html?s=mobiliario"
+                    class="bg-white border border-gray-100 group cursor-pointer overflow-hidden shadow-sm hover:shadow-xl transition-all duration-500 block laser-card"
+                    style="animation-delay: 0.5s">
+                    <div class="h-64 overflow-hidden relative laser-target">
+                        <img src="assets/img/mobiliario.jpg" alt="Mobiliario"
+                            class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700">
+                        <div
+                            class="absolute inset-0 bg-brand-dark/40 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
+                            <span
+                                class="border-2 border-brand-gold text-brand-gold px-6 py-2 font-black uppercase text-xs">Ver
+                                detalles</span>
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <h4 class="text-brand-dark font-black uppercase italic text-lg mb-2">Mobiliario Comercial</h4>
+                        <p class="text-gray-500 text-xs leading-relaxed">Exhibidores, stands para ferias y mobiliario
+                            corporativo.</p>
+                    </div>
+                </a>
+
+                <!-- Servicio 7: Letras Acero -->
+                <a href="servicio.html?s=letras-acero"
+                    class="bg-white border border-gray-100 group cursor-pointer overflow-hidden shadow-sm hover:shadow-xl transition-all duration-500 block laser-card"
+                    style="animation-delay: 0.6s">
+                    <div class="h-64 overflow-hidden relative laser-target">
+                        <img src="assets/img/letras-acero.jpg" alt="Letras Acero"
+                            class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700">
+                        <div
+                            class="absolute inset-0 bg-brand-dark/40 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
+                            <span
+                                class="border-2 border-brand-gold text-brand-gold px-6 py-2 font-black uppercase text-xs">Ver
+                                detalles</span>
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <h4 class="text-brand-dark font-black uppercase italic text-lg mb-2">Letras de Acero</h4>
+                        <p class="text-gray-500 text-xs leading-relaxed">Acero inoxidable pulido y cepillado para logos
+                            3D.</p>
+                    </div>
+                </a>
+
+                <!-- Servicio 8: Señalética -->
+                <a href="servicio.html?s=senaletica"
+                    class="bg-white border border-gray-100 group cursor-pointer overflow-hidden shadow-sm hover:shadow-xl transition-all duration-500 block laser-card"
+                    style="animation-delay: 0.7s">
+                    <div class="h-64 overflow-hidden relative laser-target">
+                        <img src="assets/img/senaletica.jpg" alt="Señalética"
+                            class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700">
+                        <div
+                            class="absolute inset-0 bg-brand-dark/40 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
+                            <span
+                                class="border-2 border-brand-gold text-brand-gold px-6 py-2 font-black uppercase text-xs">Ver
+                                detalles</span>
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <h4 class="text-brand-dark font-black uppercase italic text-lg mb-2">Señalética Seguridad</h4>
+                        <p class="text-gray-500 text-xs leading-relaxed">Rotulación industrial bajo normas de seguridad
+                            industrial.</p>
+                    </div>
+                </a>
+
+            </div>
+
+        </div>
+        </div>
+    </section>
+
+    <!-- Footer Industrial Corporate -->
+    <footer id="contacto" class="bg-brand-dark pt-16 pb-8 px-10 border-t-8 border-brand-gold">
+        <div class="container mx-auto grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-12">
+
+            <!-- Col 1: Brand -->
+            <div class="space-y-8">
+                <img src="assets/img/logo_final.png" alt="Argrafig Logo" class="h-16 w-auto brightness-110">
+                <p class="text-gray-300 text-base leading-relaxed font-light italic">
+                    Líderes en manufactura de imagen corporativa con 24 años de experiencia en el mercado guatemalteco.
+                </p>
+                <div class="flex space-x-6 text-brand-gold text-3xl">
+                    <a href="#" class="hover:text-white transition-colors"><i class="fab fa-facebook"></i></a>
+                    <a href="#" class="hover:text-white transition-colors"><i class="fab fa-instagram"></i></a>
+                    <a href="#" class="hover:text-white transition-colors"><i class="fab fa-tiktok"></i></a>
+                </div>
+            </div>
+
+            <!-- Col 2: Enlaces -->
+            <div class="space-y-6">
+                <h5 class="text-white font-black uppercase tracking-widest text-base border-b border-brand-gold/20 pb-4">
+                    Nuestra Empresa</h5>
+                <ul class="text-gray-300 text-sm space-y-4 font-mono">
+                    <li><a href="#inicio" class="hover:text-brand-gold transition-colors">> INICIO</a></li>
+                    <li><a href="#nosotros" class="hover:text-brand-gold transition-colors">> SOBRE NOSOTROS</a></li>
+                    <li><a href="#servicios" class="hover:text-brand-gold transition-colors">> CATÁLOGO DE PRODUCTOS</a>
+                    </li>
+                    <li><a href="https://wa.me/50253500897" class="hover:text-brand-gold transition-colors">> SOLICITAR
+                            COTIZACIÓN</a></li>
+                </ul>
+            </div>
+
+            <!-- Col 3: Contacto -->
+            <div class="space-y-6">
+                <h5 class="text-white font-black uppercase tracking-widest text-base border-b border-brand-gold/20 pb-4">
+                    Contacto Directo</h5>
+                <div class="space-y-5 text-sm">
+                    <div class="flex items-start space-x-4 text-gray-300">
+                        <i class="fas fa-map-marker-alt text-brand-gold mt-1 text-lg"></i>
+                        <span>Guatemala City, C.A.<br>Plu-Plus Industrial, Zona 12</span>
+                    </div>
+                    <div class="flex items-center space-x-4 text-gray-300 group transition-all hover:translate-x-2">
+                        <i class="fas fa-phone text-brand-gold group-hover:scale-110 text-lg"></i>
+                        <a href="tel:+50253500897" class="hover:text-brand-gold font-mono">+502 5350-0897</a>
+                    </div>
+                    <div class="flex items-center space-x-4 text-gray-300 group transition-all hover:translate-x-2">
+                        <i class="fas fa-envelope text-brand-gold group-hover:scale-110 text-lg"></i>
+                        <a href="mailto:argrafig@hotmail.com"
+                            class="hover:text-brand-gold font-mono">argrafig@hotmail.com</a>
+                    </div>
+                    <div class="flex items-center space-x-4 text-gray-300 group transition-all hover:translate-x-2">
+                        <i class="fas fa-globe text-brand-gold group-hover:scale-110 text-lg"></i>
+                        <a href="https://argrafigcalcospublidad.com" target="_blank"
+                            class="hover:text-brand-gold font-mono">argrafigcalcospublidad.com</a>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+        <div
+            class="mt-12 pt-6 border-t border-white/5 text-center text-[11px] font-mono uppercase tracking-[0.5em] text-gray-500">
+            Manufactured with Precision // © 2024 Argrafig Industrial
+        </div>
+    </footer>
+
+    <!-- Floating WhatsApp Button -->
+    <a href="https://wa.me/50253500897?text=Hola,%20quisiera%20cotizar%20un%20servicio%20corporativo." target="_blank"
+        class="whatsapp-float" aria-label="Contactar por WhatsApp">
+        <i class="fab fa-whatsapp"></i>
+    </a>
+
+    <script src="main.js"></script>
+</body>
+
+</html>

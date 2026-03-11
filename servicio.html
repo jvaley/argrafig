@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Servicio - Argrafig</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@100;300;400;700;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css?v=2.1">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        brand: {
+                            blue: '#2B3C67',
+                            dark: '#1E2B4D',
+                            gold: '#F0BE58'
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['Outfit', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+
+<body class="bg-white font-sans text-brand-dark grid-blueprint">
+
+    <div class="laser-cursor" id="laserCursor"></div>
+
+    <!-- Header Industrial Corporate -->
+    <header
+        class="bg-brand-dark border-b border-brand-gold/20 py-4 px-10 sticky top-0 z-50 flex items-center justify-between">
+        <!-- Logo Left -->
+        <div class="flex-shrink-0">
+            <a href="index.html">
+                <img src="assets/img/logo_final.png" alt="Argrafig Logo" class="h-12 md:h-16 w-auto object-contain">
+            </a>
+        </div>
+
+        <!-- Nav Center -->
+        <nav class="hidden lg:flex flex-grow justify-center space-x-10 text-xs font-black uppercase tracking-[0.2em]">
+            <a href="index.html#inicio" class="text-white hover:text-brand-gold transition-colors">Inicio</a>
+            <a href="index.html#nosotros" class="text-white hover:text-brand-gold transition-colors">Nosotros</a>
+            <a href="index.html#servicios" class="text-white hover:text-brand-gold transition-colors">Servicios</a>
+            <a href="index.html#contacto" class="text-white hover:text-brand-gold transition-colors">Contacto</a>
+        </nav>
+
+        <!-- Socials & CTA Right -->
+        <div class="flex items-center space-x-6">
+            <div class="hidden sm:flex space-x-4 text-brand-gold text-lg">
+                <a href="https://facebook.com/ArgrafigCalcos" target="_blank"
+                    class="hover:text-white transition-colors"><i class="fab fa-facebook"></i></a>
+                <a href="https://instagram.com/argrafig" target="_blank" class="hover:text-white transition-colors"><i
+                        class="fab fa-instagram"></i></a>
+            </div>
+            <a href="https://wa.me/50253500897?text=Hola,%20quisiera%20cotizar%20un%20servicio%20corporativo."
+                target="_blank" class="btn-cut !py-4 !px-8 text-xs">COTIZAR</a>
+
+            <!-- Burger Button (Mobile) -->
+            <button id="burger-btn" class="lg:hidden text-brand-gold text-2xl">
+                <i class="fas fa-bars"></i>
+            </button>
+        </div>
+    </header>
+
+    <!-- Mobile Menu Overlay -->
+    <div id="menu-overlay" class="menu-overlay"></div>
+    <div id="mobile-menu" class="lg:hidden">
+        <a href="index.html#inicio" class="text-white">Inicio</a>
+        <a href="index.html#nosotros" class="text-white">Nosotros</a>
+        <a href="index.html#servicios" class="text-white">Servicios</a>
+        <a href="index.html#contacto" class="text-white">Contacto</a>
+        <div class="mt-auto flex space-x-6 text-brand-gold text-2xl">
+            <a href="https://facebook.com/ArgrafigCalcos" target="_blank"><i class="fab fa-facebook"></i></a>
+            <a href="https://instagram.com/argrafig" target="_blank"><i class="fab fa-instagram"></i></a>
+        </div>
+    </div>
+
+    <!-- Detail Content -->
+    <main id="service-detail" class="opacity-0 transition-opacity duration-1000">
+        <!-- Hero Section -->
+        <section class="h-[60vh] relative overflow-hidden flex items-center justify-center laser-card laser-target">
+            <div id="service-bg"
+                class="absolute inset-0 bg-cover bg-center transition-transform duration-[10s] scale-110"></div>
+            <div class="absolute inset-0 bg-gradient-to-b from-brand-dark/80 via-brand-dark/40 to-white"></div>
+
+            <div class="container mx-auto px-6 relative z-10 text-center">
+                <h1 id="service-title"
+                    class="text-4xl md:text-7xl font-black italic uppercase text-white mb-4 drop-shadow-2xl"></h1>
+                <p id="service-subtitle"
+                    class="text-brand-gold font-mono text-xs md:text-sm tracking-[0.3em] uppercase italic opacity-0 translate-y-4 transition-all duration-1000 delay-300">
+                </p>
+            </div>
+        </section>
+
+        <!-- Description & Specs -->
+        <section class="py-24 container mx-auto px-6">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-20">
+                <div class="space-y-8">
+                    <div class="h-1 w-20 bg-brand-gold mb-8"></div>
+                    <h2 class="text-4xl font-black uppercase italic leading-tight">Excelencia Industrial y <br><span
+                            class="text-brand-gold">Calidad Garantizada</span></h2>
+                    <p id="service-desc" class="text-gray-600 text-lg leading-relaxed"></p>
+
+                    <div class="pt-8">
+                        <a id="wa-cta" href="#" target="_blank"
+                            class="btn-cut px-10 py-5 !bg-brand-dark !text-white !font-black !uppercase !italic !tracking-widest inline-block text-sm relative group overflow-hidden">
+                            <span class="relative z-10">COTIZAR ESTE SERVICIO</span>
+                        </a>
+                    </div>
+                </div>
+
+                <div class="bg-brand-dark p-12 relative overflow-hidden group">
+                    <div class="absolute top-0 right-0 w-32 h-32 bg-brand-gold/10 -mr-16 -mt-16 rotate-45"></div>
+                    <h3 class="text-brand-gold font-black uppercase italic text-2xl mb-8 flex items-center">
+                        <i class="fas fa-cogs mr-4"></i> Especificaciones Técnicas
+                    </h3>
+                    <ul id="service-specs" class="space-y-6">
+                        <!-- Specs injection -->
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- Gallery Section -->
+        <section class="py-24 bg-gray-50 overflow-hidden">
+            <div class="container mx-auto px-6">
+                <div class="flex flex-col md:flex-row justify-between items-end mb-16 gap-8">
+                    <div>
+                        <h4 class="text-brand-gold font-mono text-xs mb-2 tracking-widest uppercase">Galería de
+                            Proyectos</h4>
+                        <h2 class="text-4xl font-black uppercase italic">Muestra de <span
+                                class="text-brand-gold">Ejecución</span></h2>
+                    </div>
+                    <div
+                        class="text-gray-400 font-mono text-xs uppercase tracking-widest border-b border-gray-200 pb-2">
+                        Argrafig / 2024 / Portafolio</div>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                    <div class="h-80 bg-gray-200 overflow-hidden group print-reveal">
+                        <div id="gallery-1"
+                            class="w-full h-full bg-cover bg-center group-hover:scale-110 transition-transform duration-700">
+                        </div>
+                    </div>
+                    <div class="h-80 bg-gray-200 overflow-hidden group print-reveal">
+                        <div id="gallery-2"
+                            class="w-full h-full bg-cover bg-center group-hover:scale-110 transition-transform duration-700 delay-100">
+                        </div>
+                    </div>
+                    <div class="h-80 bg-gray-200 overflow-hidden group print-reveal">
+                        <div id="gallery-3"
+                            class="w-full h-full bg-cover bg-center group-hover:scale-110 transition-transform duration-700 delay-200">
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer Industrial Corporate -->
+    <footer id="contacto" class="bg-brand-dark pt-16 pb-8 px-10 border-t-8 border-brand-gold">
+        <div class="container mx-auto grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-12">
+
+            <!-- Col 1: Brand -->
+            <div class="space-y-8">
+                <img src="assets/img/logo_final.png" alt="Argrafig Logo" class="h-16 w-auto brightness-110">
+                <p class="text-gray-300 text-base leading-relaxed font-light italic">
+                    Líderes en manufactura de imagen corporativa con 24 años de experiencia en el mercado guatemalteco.
+                </p>
+                <div class="flex space-x-6 text-brand-gold text-3xl">
+                    <a href="https://facebook.com/ArgrafigCalcos" target="_blank"
+                        class="hover:text-white transition-colors"><i class="fab fa-facebook"></i></a>
+                    <a href="https://instagram.com/argrafig" target="_blank"
+                        class="hover:text-white transition-colors"><i class="fab fa-instagram"></i></a>
+                    <a href="#" class="hover:text-white transition-colors"><i class="fab fa-tiktok"></i></a>
+                </div>
+            </div>
+
+            <!-- Col 2: Enlaces -->
+            <div class="space-y-6">
+                <h5 class="text-white font-black uppercase tracking-widest text-base border-b border-brand-gold/20 pb-4">
+                    Nuestra Empresa</h5>
+                <ul class="text-gray-300 text-sm space-y-4 font-mono">
+                    <li><a href="index.html#inicio" class="hover:text-brand-gold transition-colors">> INICIO</a></li>
+                    <li><a href="index.html#nosotros" class="hover:text-brand-gold transition-colors">> SOBRE NOSOTROS</a></li>
+                    <li><a href="index.html#servicios" class="hover:text-brand-gold transition-colors">> CATÁLOGO DE PRODUCTOS</a>
+                    </li>
+                    <li><a href="https://wa.me/50253500897" class="hover:text-brand-gold transition-colors">> SOLICITAR
+                            COTIZACIÓN</a></li>
+                </ul>
+            </div>
+
+            <!-- Col 3: Contacto -->
+            <div class="space-y-6">
+                <h5 class="text-white font-black uppercase tracking-widest text-base border-b border-brand-gold/20 pb-4">
+                    Contacto Directo</h5>
+                <div class="space-y-5 text-sm">
+                    <div class="flex items-start space-x-4 text-gray-300">
+                        <i class="fas fa-map-marker-alt text-brand-gold mt-1 text-lg"></i>
+                        <span>Guatemala City, C.A.<br>Plu-Plus Industrial, Zona 12</span>
+                    </div>
+                    <div class="flex items-center space-x-4 text-gray-300 group transition-all hover:translate-x-2">
+                        <i class="fas fa-phone text-brand-gold group-hover:scale-110 text-lg"></i>
+                        <a href="tel:+50253500897" class="hover:text-brand-gold font-mono">+502 5350-0897</a>
+                    </div>
+                    <div class="flex items-center space-x-4 text-gray-300 group transition-all hover:translate-x-2">
+                        <i class="fas fa-envelope text-brand-gold group-hover:scale-110 text-lg"></i>
+                        <a href="mailto:argrafig@hotmail.com"
+                            class="hover:text-brand-gold font-mono">argrafig@hotmail.com</a>
+                    </div>
+                    <div class="flex items-center space-x-4 text-gray-300 group transition-all hover:translate-x-2">
+                        <i class="fas fa-globe text-brand-gold group-hover:scale-110 text-lg"></i>
+                        <a href="https://argrafigcalcospublidad.com" target="_blank"
+                            class="hover:text-brand-gold font-mono">argrafigcalcospublidad.com</a>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+        <div
+            class="mt-12 pt-6 border-t border-white/5 text-center text-[11px] font-mono uppercase tracking-[0.5em] text-gray-500">
+            Manufactured with Precision // © 2024 Argrafig Industrial
+        </div>
+    </footer>
+
+    <script src="service-data.js"></script>
+    <script src="main.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const urlParams = new URLSearchParams(window.location.search);
+            const serviceId = urlParams.get('s');
+            const data = window.serviceData[serviceId];
+
+            if (!data) {
+                window.location.href = 'index.html';
+                return;
+            }
+
+            // Inject Content
+            document.title = `${data.title} - Argrafig`;
+            document.getElementById('service-title').innerText = data.title;
+            document.getElementById('service-subtitle').innerText = data.subtitle;
+            document.getElementById('service-desc').innerText = data.description;
+            document.getElementById('service-bg').style.backgroundImage = `url('${data.image}')`;
+
+            // Specs
+            const specsContainer = document.getElementById('service-specs');
+            data.specs.forEach((spec, index) => {
+                const li = document.createElement('li');
+                li.className = 'text-white flex items-start opacity-0 translate-x-4 transition-all duration-700';
+                li.style.transitionDelay = `${(index + 5) * 100}ms`;
+                li.innerHTML = `
+                    <span class="w-6 h-6 rounded-none border border-brand-gold flex items-center justify-center mr-4 mt-1 flex-shrink-0">
+                        <i class="fas fa-check text-[10px] text-brand-gold"></i>
+                    </span>
+                    <span class="text-sm font-light leading-relaxed">${spec}</span>
+                `;
+                specsContainer.appendChild(li);
+                setTimeout(() => {
+                    li.classList.remove('opacity-0', 'translate-x-4');
+                }, 100);
+            });
+
+            // WhatsApp link
+            const waUrl = `https://wa.me/50253500897?text=${encodeURIComponent(data.wa_message)}`;
+            document.getElementById('wa-cta').href = waUrl;
+
+            // Gallery
+            document.getElementById('gallery-1').style.backgroundImage = `url('${data.image}')`;
+            document.getElementById('gallery-2').style.backgroundImage = `url('${data.image}')`;
+            document.getElementById('gallery-3').style.backgroundImage = `url('${data.image}')`;
+
+            // Reveal animations
+            setTimeout(() => {
+                document.getElementById('service-detail').classList.remove('opacity-0');
+                document.getElementById('service-subtitle').classList.remove('opacity-0', 'translate-y-4');
+                document.getElementById('service-bg').classList.remove('scale-110');
+            }, 100);
+        });
+    </script>
+
+    <!-- Floating WhatsApp Button -->
+    <a href="https://wa.me/50253500897?text=Hola,%20quisiera%20cotizar%20un%20servicio%20corporativo." target="_blank"
+        class="whatsapp-float" aria-label="Contactar por WhatsApp">
+        <i class="fab fa-whatsapp"></i>
+    </a>
+</body>
+
+</html>

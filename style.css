@@ -1,0 +1,356 @@
+:root {
+    --brand-blue: #2B3C67;
+    --brand-blue-dark: #1E2B4D;
+    --brand-gold: #F0BE58;
+    --deep-space: var(--brand-blue);
+    --laser-gold: var(--brand-gold);
+    --tungsten: #E2E8F0;
+    --cutting-line: rgba(240, 190, 88, 0.4);
+}
+
+body {
+    background-color: var(--brand-blue-dark);
+    color: var(--tungsten);
+    font-family: 'Outfit', sans-serif;
+    overflow-x: hidden;
+}
+
+/* --- Printing Reveal Animation --- */
+@keyframes print-reveal {
+    from {
+        clip-path: inset(0 0 100% 0);
+        opacity: 0;
+    }
+
+    to {
+        clip-path: inset(0 0 0 0);
+        opacity: 1;
+    }
+}
+
+.print-reveal {
+    animation: print-reveal 1.5s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+    position: relative;
+}
+
+/* ==============================================
+   LASER SCAN BEAM — Real DOM Element
+   Injected by main.js inside .laser-target div.
+   Controlled via .laser-firing class from JS.
+   ================================================ */
+.laser-beam {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 3px;
+    background: linear-gradient(
+        90deg,
+        transparent   0%,
+        #F0BE58      15%,
+        #ffffff      50%,
+        #F0BE58      85%,
+        transparent 100%
+    );
+    box-shadow:
+        0 0 6px  2px #F0BE58,
+        0 0 18px 4px rgba(240, 190, 88, 0.8),
+        0 0 40px 8px rgba(255, 255, 255, 0.4);
+    z-index: 999;
+    opacity: 0;
+    pointer-events: none;
+    will-change: top, opacity;
+}
+
+@keyframes laser-fire {
+    0%   { top: 0%;    opacity: 0; }
+    3%   { top: 0%;    opacity: 1; }
+    97%  { top: 100%;  opacity: 1; }
+    100% { top: 100%;  opacity: 0; }
+}
+
+.laser-beam.laser-firing {
+    animation: laser-fire 1s cubic-bezier(0.25, 0.46, 0.45, 0.94) forwards;
+}
+
+/* --- Laser Scan Animation (Buttons) --- */
+@keyframes laser-scan {
+    0% {
+        left: -100%;
+    }
+
+    100% {
+        left: 200%;
+    }
+}
+
+.btn-cut {
+    position: relative;
+    overflow: hidden;
+}
+
+.btn-cut::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    width: 50%;
+    height: 100%;
+    background: linear-gradient(to right,
+            transparent,
+            rgba(255, 255, 255, 0.4),
+            transparent);
+    transform: skewX(-25deg);
+    left: -100%;
+    transition: none;
+}
+
+.btn-cut:hover::after {
+    animation: laser-scan 0.8s ease-in-out;
+}
+
+/* --- Laser Pointer Effect --- */
+.laser-cursor {
+    width: 10px;
+    height: 10px;
+    background: var(--laser-gold);
+    border-radius: 50%;
+    position: fixed;
+    pointer-events: none;
+    box-shadow: 0 0 15px var(--laser-gold), 0 0 30px var(--laser-gold);
+    z-index: 9999;
+    transform: translate(-50%, -50%);
+    display: none;
+}
+
+/* --- Laser Tracing Animation --- */
+@keyframes laser-path {
+    0% {
+        clip-path: inset(0 100% 0 0);
+    }
+
+    100% {
+        clip-path: inset(0 0 0 0);
+    }
+}
+
+.laser-reveal {
+    animation: laser-path 3s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+}
+
+/* --- Glassmorphism & Luxury Cards --- */
+.glass-panel {
+    background: rgba(30, 43, 77, 0.4);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1px solid rgba(240, 190, 88, 0.1);
+}
+
+.material-card {
+    background: var(--brand-blue-dark);
+    border: 1px solid rgba(240, 190, 88, 0.1);
+    position: relative;
+    transition: all 0.4s cubic-bezier(0.165, 0.84, 0.44, 1);
+    overflow: hidden;
+}
+
+header {
+    backdrop-filter: blur(10px);
+    background: rgba(30, 43, 77, 0.95);
+}
+
+.catalog-card {
+    position: relative;
+    overflow: hidden;
+}
+
+.material-card::before {
+    content: "";
+    position: absolute;
+    top: -50%;
+    left: -50%;
+    width: 200%;
+    height: 200%;
+    background: conic-gradient(transparent, transparent, transparent, var(--laser-gold));
+    animation: rotate-laser 4s linear infinite;
+    opacity: 0;
+    transition: opacity 0.3s;
+}
+
+@keyframes rotate-laser {
+    100% {
+        transform: rotate(360deg);
+    }
+}
+
+.material-card:hover::before {
+    opacity: 1;
+}
+
+.material-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.5);
+    background: #1B2644;
+}
+
+.card-inner {
+    position: relative;
+    z-index: 1;
+    background: transparent;
+    height: 100%;
+    width: 100%;
+}
+
+/* --- Brand Accent (Banda Oro) --- */
+.brand-accent {
+    height: 2px;
+    background: var(--brand-gold);
+    width: 100%;
+}
+
+/* --- Brand Logo Container --- */
+.logo-container {
+    display: flex;
+    align-items: center;
+    position: relative;
+}
+
+
+/* --- Metal-Cut Button --- */
+.btn-cut {
+    clip-path: polygon(10% 0, 100% 0, 90% 100%, 0% 100%);
+    background: var(--brand-gold);
+    color: #1E2B4D;
+    font-weight: 900;
+    padding: 16px 45px;
+    transition: 0.3s;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.btn-cut:hover {
+    clip-path: polygon(0 0, 90% 0, 100% 100%, 10% 100%);
+    letter-spacing: 3px;
+    background: #FFD57F;
+}
+
+/* --- Link Printing Effect --- */
+a:not(.btn-cut):not(.whatsapp-float) {
+    position: relative;
+    text-decoration: none;
+    transition: color 0.3s ease;
+}
+
+a:not(.btn-cut):not(.whatsapp-float)::after {
+    content: "";
+    position: absolute;
+    bottom: -2px;
+    left: 0;
+    width: 0;
+    height: 1px;
+    background: var(--brand-gold);
+    transition: width 0.4s cubic-bezier(0.165, 0.84, 0.44, 1);
+}
+
+a:not(.btn-cut):not(.whatsapp-float):hover::after {
+    width: 100%;
+}
+
+a:not(.btn-cut):not(.whatsapp-float):hover {
+    color: var(--brand-gold);
+}
+
+.grid-blueprint {
+    background-image: radial-gradient(circle, rgba(240, 190, 88, 0.05) 1px, transparent 1px);
+    background-size: 50px 50px;
+}
+
+/* --- Mobile Menu Styles --- */
+#mobile-menu {
+    position: fixed;
+    top: 0;
+    right: -100%;
+    width: 70%;
+    height: 100vh;
+    background: var(--brand-blue-dark);
+    z-index: 100;
+    transition: right 0.4s cubic-bezier(0.165, 0.84, 0.44, 1);
+    display: flex;
+    flex-direction: column;
+    padding: 100px 40px;
+    border-left: 1px solid rgba(240, 190, 88, 0.2);
+}
+
+#mobile-menu.active {
+    right: 0;
+}
+
+#mobile-menu a {
+    font-size: 24px;
+    margin-bottom: 30px;
+    font-weight: 900;
+}
+
+.menu-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.5);
+    backdrop-filter: blur(4px);
+    z-index: 90;
+    display: none;
+}
+
+.menu-overlay.active {
+    display: block;
+}
+
+/* --- Floating WhatsApp Button --- */
+.whatsapp-float {
+    position: fixed;
+    bottom: 30px;
+    right: 30px;
+    left: auto;
+    width: 65px;
+    height: 65px;
+    background: var(--brand-gold);
+    color: #1E2B4D;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 35px;
+    z-index: 9999;
+    text-decoration: none;
+    transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    animation: pulse-gold 2s infinite;
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.3);
+}
+
+.whatsapp-float:hover {
+    transform: scale(1.15) rotate(10deg);
+    background: #fff;
+    color: #25D366;
+    box-shadow: 0 12px 35px rgba(0, 0, 0, 0.4), 0 0 30px rgba(240, 190, 88, 0.6);
+}
+
+.whatsapp-float:hover::after {
+    display: none;
+}
+
+@keyframes pulse-gold {
+    0%   { box-shadow: 0 0 0 0   rgba(240, 190, 88, 0.8), 0 8px 25px rgba(0,0,0,0.3); }
+    70%  { box-shadow: 0 0 0 18px rgba(240, 190, 88, 0),   0 8px 25px rgba(0,0,0,0.3); }
+    100% { box-shadow: 0 0 0 0   rgba(240, 190, 88, 0),   0 8px 25px rgba(0,0,0,0.3); }
+}
+
+@media (max-width: 768px) {
+    .whatsapp-float {
+        bottom: 20px;
+        right: 20px;
+        width: 55px;
+        height: 55px;
+        font-size: 28px;
+    }
+}
