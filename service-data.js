@@ -3,7 +3,7 @@ const serviceData = {
         title: 'Rotulación Industrial',
         subtitle: 'Soluciones de alto impacto visual y durabilidad.',
         description: 'En Argrafig nos especializamos en rotulación de alta resistencia para entornos industriales y comerciales. Utilizamos materiales de primera calidad como ACM (Aluminum Composite Material), PVC expandido y acrílicos de alto impacto.',
-        image: 'assets/img/rotulacion.png',
+        image: 'assets/img/rotulacion_industrial.png',
         specs: [
             'Resistencia climática extrema (Rayos UV, Humedad)',
             'Instalación técnica certificada',
@@ -16,7 +16,7 @@ const serviceData = {
         title: 'Rótulos 3D & Cajas de Luz',
         subtitle: 'Dando profundidad y luminosidad a su marca.',
         description: 'La presencia de su marca en tres dimensiones. Diseñamos y fabricamos letras block con iluminación LED de bajo consumo, garantizando visibilidad las 24 horas del día con un acabado premium.',
-        image: 'assets/img/3d.png',
+        image: 'assets/img/Rotulos_3D.png',
         specs: [
             'Iluminación LED de alta eficiencia móvil',
             'Estructuras de acero galvanizado o aluminio',
@@ -29,7 +29,7 @@ const serviceData = {
         title: 'Impresión HD',
         subtitle: 'Nitidez extrema en gran formato.',
         description: 'Nuestra tecnología de impresión de gran formato ofrece una resolución fotográfica inigualable. Ideal para vallas, backings, vinilos decorativos y señalética que requiere el máximo detalle.',
-        image: 'assets/img/hd-printing.png',
+        image: 'assets/img/impresion_hd.png',
         specs: [
             'Tintas eco-solventes de alta saturación',
             'Resolución hasta 1440 DPI',
@@ -42,7 +42,7 @@ const serviceData = {
         title: 'Artículos Promocionales',
         subtitle: 'Su marca en las manos de sus clientes.',
         description: 'Personalizamos una amplia gama de productos para fortalecer su identidad corporativa. Desde tazas y pachones hasta tecnología y papelería de lujo, todo con acabados de alta precisión.',
-        image: 'assets/img/promocionales.png',
+        image: 'assets/img/articulos_promocionales.png',
         specs: [
             'Técnicas: Grabado láser, Serigrafía, Sublimación',
             'Catálogo con +1000 productos disponibles',
@@ -55,7 +55,7 @@ const serviceData = {
         title: 'Imprenta Autorizada SAT',
         subtitle: 'Legalidad y profesionalismo en cada documento.',
         description: 'Contamos con la autorización de la SAT para la impresión de documentos tributarios. Ofrecemos facturas, notas de crédito, recibos y formularios con los más altos estándares de seguridad y papel químico de excelente calidad.',
-        image: 'assets/img/imprenta-sat.png',
+        image: 'assets/img/imprenta.png',
         specs: [
             'Resolución SAT vigente',
             'Papel químico autocopiante de alta calidad',
@@ -68,7 +68,7 @@ const serviceData = {
         title: 'Mobiliario Comercial',
         subtitle: 'Estructuras que venden por sí solas.',
         description: 'Diseño y fabricación de exhibidores, stands para ferias y mobiliario para puntos de venta. Combinamos estética industrial con funcionalidad para crear espacios que destacan sus productos.',
-        image: 'assets/img/mobiliario.jpg',
+        image: 'assets/img/mobiliaria_comercial.png',
         specs: [
             'Diseño estructural personalizado',
             'Materiales: Madera, Acero, Acrílico, Iluminación',
@@ -81,7 +81,7 @@ const serviceData = {
         title: 'Letras de Acero',
         subtitle: 'La elegancia del metal en su fachada.',
         description: 'Fabricación de logotipos y letras en acero inoxidable. Acabados cepillados o espejados que brindan una imagen de solidez, prestigio y modernidad inigualable para cualquier empresa.',
-        image: 'assets/img/letras-acero.jpg',
+        image: 'assets/img/Letras_Acero.png',
         specs: [
             'Acero inoxidable 304 de alta pureza',
             'Corte láser de precisión micrométrica',
@@ -90,18 +90,18 @@ const serviceData = {
         ],
         wa_message: 'Hola, quisiera cotizar Letras de Acero inoxidable.'
     },
-    'senaletica': {
-        title: 'Señalética de Seguridad',
-        subtitle: 'Previsión y cumplimiento normativo.',
-        description: 'Desarrollamos sistemas de señalización industrial bajo normas internacionales. Fabricamos señales fotoluminiscentes, informativas y de precaución con materiales reflectivos de larga duración.',
-        image: 'assets/img/senaletica.jpg',
+    'rotulacion-vehicular': {
+        title: 'Rotulación Vehicular',
+        subtitle: 'Su marca en movimiento 24/7.',
+        description: 'Transformamos su flota vehicular en anuncios móviles de alto impacto. Utilizamos vinilos de calidad premium fundidos para garantizar que el diseño se adapte a cualquier curva, manteniendo colores vibrantes por años a pesar de las condiciones climáticas o los lavados frecuentes.',
+        image: 'assets/img/rotulacion_vehicular.png',
         specs: [
-            'Cumplimiento con normas de seguridad industrial',
-            'Materiales reflectivos de grado ingeniería',
-            'Señales fotoluminiscentes certificadas',
-            'Asesoría técnica en ubicación de señales'
+            'Vinilo fundido premium de larga duración',
+            'Total conformidad y adaptación a curvas complejas',
+            'Impresión de alta resolución con protección anti UV',
+            'Laminado especial para evitar rasguños y desgaste'
         ],
-        wa_message: 'Hola, necesito señalética de seguridad industrial.'
+        wa_message: 'Hola, quisiera cotizar el servicio de Rotulación Vehicular.'
     }
 };
 
