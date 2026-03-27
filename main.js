@@ -103,7 +103,7 @@ document.addEventListener('DOMContentLoaded', () => {
             const href = this.getAttribute('href');
             if (href.startsWith('#') && href.length > 1 && !href.includes('=')) {
                 e.preventDefault();
-                
+
                 // If we are coming from a service detail, update the state and reveal home
                 if (window.location.hash.startsWith('#servicio=')) {
                     history.pushState(null, null, href);
@@ -162,8 +162,8 @@ document.addEventListener('DOMContentLoaded', () => {
 
             if (data) {
                 // Hide home, show service view
-                if(homeView) homeView.classList.add('hidden');
-                if(serviceView) serviceView.classList.remove('hidden');
+                if (homeView) homeView.classList.add('hidden');
+                if (serviceView) serviceView.classList.remove('hidden');
                 window.scrollTo(0, 0);
 
                 // Inject Content
@@ -199,7 +199,7 @@ document.addEventListener('DOMContentLoaded', () => {
                 document.getElementById('wa-cta').href = waUrl;
 
                 // Gallery
-                document.getElementById('gallery-1').style.backgroundImage = `url('${data.image}')`;
+                document.getElementById('gallery-1').style.backgroundImage = `url('${data.image1}')`;
                 document.getElementById('gallery-2').style.backgroundImage = `url('${data.image}')`;
                 document.getElementById('gallery-3').style.backgroundImage = `url('${data.image}')`;
 
@@ -208,8 +208,8 @@ document.addEventListener('DOMContentLoaded', () => {
                     serviceDetail.classList.remove('opacity-0');
                     const subtitle = document.getElementById('service-subtitle');
                     const bg = document.getElementById('service-bg');
-                    if(subtitle) subtitle.classList.remove('opacity-0', 'translate-y-4');
-                    if(bg) bg.classList.remove('scale-110');
+                    if (subtitle) subtitle.classList.remove('opacity-0', 'translate-y-4');
+                    if (bg) bg.classList.remove('scale-110');
                 }, 50);
             } else {
                 goHome();
@@ -220,20 +220,20 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
     function goHome() {
-        if(homeView) homeView.classList.remove('hidden');
-        if(serviceView) serviceView.classList.add('hidden');
+        if (homeView) homeView.classList.remove('hidden');
+        if (serviceView) serviceView.classList.add('hidden');
         document.title = 'Argrafig | Corte y Precisión Gráfica';
-        if(serviceDetail) serviceDetail.classList.add('opacity-0');
+        if (serviceDetail) serviceDetail.classList.add('opacity-0');
     }
 
     window.addEventListener('hashchange', handleRouting);
-    
+
     // Back button in service view
     const backBtn = document.getElementById('back-btn');
     if (backBtn) {
         backBtn.addEventListener('click', () => {
             // Check if we can scroll back down to the services grid
-            window.location.hash = '#servicios'; 
+            window.location.hash = '#servicios';
         });
     }
 

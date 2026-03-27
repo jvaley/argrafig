@@ -17,6 +17,7 @@ const serviceData = {
         subtitle: 'Dando profundidad y luminosidad a su marca.',
         description: 'La presencia de su marca en tres dimensiones. Diseñamos y fabricamos letras block con iluminación LED de bajo consumo, garantizando visibilidad las 24 horas del día con un acabado premium.',
         image: 'assets/img/Rotulos_3D.png',
+        image1: 'assets/img/rotulacion_industrial.png',
         specs: [
             'Iluminación LED de alta eficiencia móvil',
             'Estructuras de acero galvanizado o aluminio',
